@@ -3,34 +3,51 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Yogita Lilhare | Personal Profile</title>
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: Arial, sans-serif; background: #f3f6fb; color: #243047; }
-    main { max-width: 760px; margin: 48px auto; padding: 34px; background: white; border-radius: 16px; box-shadow: 0 8px 28px #20304a18; }
-    h1 { color: #2457a6; margin-top: 0; }
-    h2 { color: #344c70; margin-bottom: 8px; }
-    li { margin: 9px 0; }
-    .tag { display: inline-block; background: #e8f0ff; color: #2457a6; padding: 7px 12px; border-radius: 20px; }
-  </style>
+  <title>College Event Registration</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <!-- Personal profile webpage created for Unit 1 practical -->
-    <h1>Yogita Lilhare</h1>
-    <p class="tag">BTech CSE Core</p>
-    <h2>About Me</h2>
-    <p>Hello! My name is Yogita Lilhare. I am a computer science student who is interested in learning web development, programming and new technologies. I enjoy improving my technical skills through practical projects.</p>
-    <h2>Educational Qualifications</h2>
-    <ol>
-      <li>BTech — Computer Science and Engineering (Core)</li>
-      <li>Higher Secondary Education</li>
-      <li>Secondary Education</li>
-    </ol>
-    <p>I believe that regular practice and curiosity help me learn something new every day.</p>
-    <p><b>Goal:</b> To develop useful and user-friendly applications.</p>
-    <p><i>Learning is a continuous journey.</i></p>
-    <p><u>Thank you for visiting my profile.</u></p>
+  <main class="form-card">
+    <h1>TechFest 2026</h1>
+    <p class="intro">Join our college technology event for learning, creativity and innovation.</p>
+    <form id="registrationForm">
+      <label for="name">Participant Name</label>
+      <input id="name" name="name" type="text" placeholder="Enter your full name" required>
+
+      <label for="email">Email Address</label>
+      <input id="email" name="email" type="email" placeholder="name@example.com" required>
+
+      <label for="phone">Phone Number</label>
+      <input id="phone" name="phone" type="tel" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" required>
+
+      <label for="dob">Date of Birth</label>
+      <input id="dob" name="dob" type="date" required>
+
+      <fieldset>
+        <legend>Select Event Category</legend>
+        <label class="choice"><input type="radio" name="category" value="Coding" required> Coding</label>
+        <label class="choice"><input type="radio" name="category" value="Quiz"> Technical Quiz</label>
+        <label class="choice"><input type="radio" name="category" value="Design"> Web Design</label>
+      </fieldset>
+
+      <label class="choice terms"><input type="checkbox" id="terms" required> I accept the event terms and conditions.</label>
+      <div class="actions">
+        <button type="submit">Submit Registration</button>
+        <button type="reset" class="reset">Reset</button>
+      </div>
+      <p id="message" role="status" aria-live="polite"></p>
+    </form>
   </main>
+  <script>
+    document.getElementById('registrationForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      if (!this.checkValidity()) { this.reportValidity(); return; }
+      const participant = document.getElementById('name').value.trim();
+      document.getElementById('message').textContent = `Thank you, ${participant}! Your registration details have been recorded for this demo.`;
+    });
+    document.getElementById('registrationForm').addEventListener('reset', function() {
+      document.getElementById('message').textContent = '';
+    });
+  </script>
 </body>
 </html>
